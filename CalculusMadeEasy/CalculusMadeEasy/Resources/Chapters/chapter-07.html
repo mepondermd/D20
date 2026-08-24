@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Successive Differentiation</title>
+<link rel="stylesheet" href="../KaTeX/katex.min.css">
+<style>
+:root { color-scheme: light dark; }
+html, body {
+  margin: 0;
+  padding: 0;
+  background: #f7f3ea;
+  color: #1c1915;
+  font: 18px/1.55 -apple-system, "Iowan Old Style", "Times New Roman", serif;
+}
+@media (prefers-color-scheme: dark) {
+  html, body { background: #161411; color: #f3ece1; }
+  a { color: #8fd6b3; }
+  note, .callout, .chapter-nav { background: #241f1a; border-color: #3a332b; }
+  table, th, td { border-color: #4a433a; }
+  hr { border-color: #3a332b; }
+}
+body { padding: 12px 18px 96px; }
+h1 {
+  font-size: 1.7rem;
+  line-height: 1.2;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  margin: 8px 0 18px;
+}
+h3 {
+  font-size: 1.15rem;
+  margin: 1.6em 0 0.6em;
+}
+p { margin: 0.85em 0; }
+a { color: #0b6e4f; text-decoration: underline; text-underline-offset: 2px; }
+img { max-width: 100%; height: auto; background: #fff; border-radius: 6px; }
+note {
+  display: block;
+  font-size: 0.94em;
+  line-height: 1.45;
+  margin: 1em 0;
+  padding: 10px 12px;
+  border-left: 3px solid #0b6e4f;
+  background: #efe8d8;
+}
+table { border-collapse: collapse; width: 100%; font-size: 0.92em; margin: 1em 0; }
+th, td { border: 1px solid #cfc6b4; padding: 6px 8px; vertical-align: top; }
+hr { border: 0; border-top: 1px solid #d9d0be; margin: 1.6em 0; }
+.chapter-nav {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+  font-size: 0.95em;
+  margin: 0 0 18px;
+  padding: 10px 12px;
+  background: #efe8d8;
+  border-radius: 10px;
+}
+.practice-banner {
+  margin-top: 28px;
+  padding: 14px 16px;
+  border-radius: 12px;
+  background: #0b6e4f;
+  color: #fff;
+}
+.practice-banner a { color: #fff; font-weight: 600; }
+.toc-mini { font-size: 0.95em; }
+.toc-mini a { display: inline; }
+.rotatedFloralHeartBullet { display: none; }
+</style>
+</head>
+<body>
+<div class="chapter-nav">
+  <a href="cme://toc">Contents</a>
+  <a href="cme://index">Index</a>
+  <a href="cme://practice/chapter-07">Practice</a>
+</div>
+<h1><br>Successive Differentiation</h1>
+
+
+<p>Let us try the effect of repeating several times over
+the operation of differentiating a function (see <a href="cme://chapter/chapter-03#function">here</a>).
+Begin with a concrete case.
+
+<p>Let $y = x^5$.
+\begin{alignat*}{3}
+&\text{First differentiation, }  &&5x^4.              &&         \\
+&\text{Second differentiation, } &&5 × 4x^3           &&= 20x^3. \\
+&\text{Third differentiation, }  &&5 × 4 × 3x^2       &&= 60x^2. \\
+&\text{Fourth differentiation, } &&5 × 4 × 3 × 2x     &&= 120x.  \\
+&\text{Fifth differentiation, }  &&5 × 4 × 3 × 2 × 1  &&= 120.   \\
+&\text{Sixth differentiation, }  &&                   &&= 0.
+\end{alignat*}
+
+<p>There is a certain notation, with which we are
+already acquainted (see <a href="cme://chapter/chapter-03#notation">here</a>), used by some writers,
+that is very convenient. This is to employ the
+general symbol $f(x)$ for any function of $x$. Here
+the symbol $f( )$ is read as “function of,” without
+saying what particular function is meant. So the
+statement $y=f(x)$ merely tells us that $y$ is a function
+of $x$, it may be $x^2$ or $ax^n$, or $\cos x$ or any other complicated
+function of $x$.
+
+<p>The corresponding symbol for the differential coefficient
+is $f'(x)$, which is simpler to write than $\dfrac{dy}{dx}$.
+This is called the “derived function” of $x$.
+
+
+<p>Suppose we differentiate over again, we shall get
+the “second derived function” or second differential
+coefficient, which is denoted by $f''(x)$; and so on.
+
+<p>Now let us generalize.
+
+<p>Let $y = f(x) = x^n$.
+\begin{align*}
+   \text{First differentiation,}\;      f'(x) &= nx^{n-1}. \\
+   \text{Second differentiation,}\;    f''(x) &= n(n-1)x^{n-2}. \\
+   \text{Third differentiation,}\;    f'''(x) &= n(n-1)(n-2)x^{n-3}. \\
+   \text{Fourth differentiation,}\;  f''''(x) &= n(n-1)(n-2)(n-3)x^{n-4}. \\
+    &\llap{\text{etc.,}} \text{ etc.}
+\end{align*}
+
+<p>But this is not the only way of indicating successive
+differentiations. For,
+\begin{align*}
+ \text{if the original function be}\;               y &= f(x);  \\
+ \text{once differentiating gives}\;    \frac{dy}{dx} &= f'(x); \\
+ \text{twice differentiating gives}\;   \frac{d\left(\dfrac{dy}{dx}\right)}{dx} &= f''(x);
+\end{align*}
+and this is more conveniently written as $\dfrac{d^2y}{(dx)^2}$, or
+more usually $\dfrac{d^2y}{dx^2}$. Similarly, we may write as the
+result of thrice differentiating, $\dfrac{d^3y}{dx^3} = f'''(x)$.
+<hr>
+
+
+<p>
+<p><em>Examples</em>
+Now let us try $y = f(x) = 7x^4 + 3.5x^3 - \frac{1}{2}x^2 + x - 2$.
+\begin{align*}
+\frac{dy}{dx}     &= f'(x) = 28x^3 + 10.5x^2 - x + 1, \\
+\frac{d^2y}{dx^2} &= f''(x) = 84x^2 + 21x - 1,        \\
+\frac{d^3y}{dx^3} &= f'''(x) = 168x + 21,             \\
+\frac{d^4y}{dx^4} &= f''''(x) = 168,                  \\
+\frac{d^5y}{dx^5} &= f'''''(x) = 0.
+\end{align*}
+In a similar manner if $y = \phi(x) = 3x(x^2 - 4)$,
+\begin{align*}
+\phi'(x)    &= \frac{dy}{dx} = 3\bigl[x × 2x + (x^2 - 4) × 1\bigr] = 3(3x^2 - 4), \\
+\phi''(x)   &= \frac{d^2y}{dx^2} = 3 × 6x = 18x, \\
+\phi'''(x)  &= \frac{d^3y}{dx^3} = 18, \\
+\phi''''(x) &= \frac{d^4y}{dx^4} = 0.
+\end{align*}
+
+<p>
+
+<hr><h3>Exercises IV</h3>
+
+<p>Find $\dfrac{dy}{dx}$ and $\dfrac{d^2y}{dx^2}$ for the following expressions:
+<p>(1) $y = 17x + 12x^2$.
+<p>(2) $y = \dfrac{x^2 + a}{x + a}$.
+<p>(3) $y = 1 + \dfrac{x}{1} + \dfrac{x^2}{1×2} + \dfrac{x^3}{1×2×3} + \dfrac{x^4}{1×2×3×4}$.
+<p>(4) Find the 2nd and 3rd derived functions in
+the Exercises III. (<a href="cme://chapter/chapter-06#examples2">here</a>), No. 1 to No. 7, and in the
+Examples given (<a href="cme://chapter/chapter-06#examples3">here</a>), No. 1 to No. 7.
+
+<p><details><summary><h3>Original answers (tap to reveal)</h3></summary>
+<div class="answers">
+<p>(1)  $17 + 24x$;&nbsp;&nbsp; $24$.
+<p>(2)  $\dfrac{x^2 + 2ax - a}{(x + a)^2}$;&nbsp;&nbsp; $\dfrac{2a(a + 1)}{(x + a)^3}$.
+<p>(3)  $1 + x + \dfrac{x^2}{1 × 2} + \dfrac{x^3}{1 × 2 × 3}$;&nbsp;&nbsp; $1 + x + \dfrac{x^2}{1 × 2}$.
+
+<p><em>Exercises III</em>
+
+<p>(4)  (<em>Exercises III.</em> ):
+
+<p>(1) (<em>a</em> ) $\dfrac{d^2 y}{dx^2} = \dfrac{d^3 y}{dx^3} = 1 + x + \frac{1}{2}x^2 + \frac{1}{6} x^3 + \ldots$.
+   <p>(<em>b</em> ) $2a$, $0$.
+   <p>(<em>c</em> ) $2$, $0$.
+   <p>(<em>d</em> ) $6x + 6a$, $6$.
+
+
+<p>(2) $-b$, $0$.
+<p>(3) $2$, $0$.
+<p>(4) $\begin{gathered}[t]
+    56440x^3 - 196212x^2 - 4488x + 8192. \\
+    169320x^2 - 392424x - 4488.
+    \end{gathered}$
+<p>(5) $2$, $0$.
+<p>(6) $371.80453x$, $371.80453$.
+<p>(7) $\dfrac{30}{(3x + 2)^3}$,&nbsp;&nbsp; $-\dfrac{270}{(3x + 2)^4}$.
+
+
+<p><em>Examples</em> ):
+
+<p>(1) $\dfrac{6a}{b^2} x$,&nbsp;&nbsp; $\dfrac{6a}{b^2}$.
+<p>(2) $\dfrac{3a \sqrt{b}} {2 \sqrt{x}} - \dfrac{6b \sqrt[3]{a}}{x^3}$,&nbsp;&nbsp;
+$\dfrac{18b \sqrt[3]{a}}{x^4} - \dfrac{3a \sqrt{b}}{4 \sqrt{x^3}}$.
+
+<p>(3)
+$\dfrac{2}{\sqrt[3]{\theta^8}} - \dfrac{1.056}{\sqrt[5]{\theta^{11}}}$,&nbsp;&nbsp;
+$\dfrac{2.3232}{\sqrt[5]{\theta^{16}}} - \dfrac{16}{3 \sqrt[3]{\theta^{11}}}$.
+
+<p>(4)  $\begin{gathered}[t]
+  810t^4 - 648t^3 + 479.52t^2 - 139.968t + 26.64. \\
+  3240t^3 - 1944t^2 + 959.04t - 139.968.
+  \end{gathered}$
+
+<p>(5)   $12x + 2$, $12$.
+<p>(6) $6x^2 - 9x$,&nbsp;&nbsp; $12x - 9$.
+
+<p>(7)
+$\begin{aligned}[t]
+&\dfrac{3}{4} \left(\dfrac{1}{\sqrt{\theta}} + \dfrac{1}{\sqrt{\theta^5}}\right)
++\dfrac{1}{4} \left(\dfrac{15}{\sqrt{\theta^7}} - \dfrac{1}{\sqrt{\theta^3}}\right). \\
+&\dfrac{3}{8} \left(\dfrac{1}{\sqrt{\theta^5}} - \dfrac{1}{\sqrt{\theta^3}}\right)
+-\dfrac{15}{8}\left(\dfrac{7}{\sqrt{\theta^9}} + \dfrac{1}{\sqrt{\theta^7}}\right).
+\end{aligned}$
+
+
+<br>
+</div></details>
+
+<div class="practice-banner">
+  <a href="cme://practice/chapter-07">Practice problems for this chapter, with answers and explanations →</a>
+</div>
+<script src="../KaTeX/katex.min.js"></script>
+<script src="../KaTeX/auto-render.min.js"></script>
+<script>
+document.addEventListener("DOMContentLoaded", function() {
+  renderMathInElement(document.body, {
+    delimiters: [
+      {left: "$$", right: "$$", display: true},
+      {left: "\\[", right: "\\]", display: true},
+      {left: "\\begin{align*}", right: "\\end{align*}", display: true},
+      {left: "\\begin{align}", right: "\\end{align}", display: true},
+      {left: "\\begin{gather*}", right: "\\end{gather*}", display: true},
+      {left: "\\begin{gather}", right: "\\end{gather}", display: true},
+      {left: "\\begin{gathered}", right: "\\end{gathered}", display: true},
+      {left: "$", right: "$", display: false},
+      {left: "\\(", right: "\\)", display: false}
+    ],
+    throwOnError: false
+  });
+});
+</script>
+</body>
+</html>

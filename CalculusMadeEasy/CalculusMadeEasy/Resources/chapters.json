@@ -1,0 +1,152 @@
+[
+  {
+    "id": "prologue",
+    "sourceFile": "prologue.html",
+    "title": "Prologue",
+    "number": "prologue"
+  },
+  {
+    "id": "chapter-01",
+    "sourceFile": "1.html",
+    "title": "To Deliver You From The Preliminary Terrors",
+    "number": "I"
+  },
+  {
+    "id": "chapter-02",
+    "sourceFile": "2.html",
+    "title": "On Different Degrees of Smallness",
+    "number": "II"
+  },
+  {
+    "id": "chapter-03",
+    "sourceFile": "3.html",
+    "title": "On Relative Growings",
+    "number": "III"
+  },
+  {
+    "id": "chapter-04",
+    "sourceFile": "4.html",
+    "title": "Simplest Cases",
+    "number": "IV"
+  },
+  {
+    "id": "chapter-05",
+    "sourceFile": "5.html",
+    "title": "Next Stage. What to do with Constants",
+    "number": "V"
+  },
+  {
+    "id": "chapter-06",
+    "sourceFile": "6.html",
+    "title": "Sums, Differences, Products and Quotients",
+    "number": "VI"
+  },
+  {
+    "id": "chapter-07",
+    "sourceFile": "7.html",
+    "title": "Successive Differentiation",
+    "number": "VII"
+  },
+  {
+    "id": "chapter-08",
+    "sourceFile": "8.html",
+    "title": "When Time Varies",
+    "number": "VIII"
+  },
+  {
+    "id": "chapter-09",
+    "sourceFile": "9.html",
+    "title": "Introducing a Useful Dodge",
+    "number": "IX"
+  },
+  {
+    "id": "chapter-10",
+    "sourceFile": "10.html",
+    "title": "Geometrical Meaning of Differentiation",
+    "number": "X"
+  },
+  {
+    "id": "chapter-11",
+    "sourceFile": "11.html",
+    "title": "Maxima and Minima",
+    "number": "XI"
+  },
+  {
+    "id": "chapter-12",
+    "sourceFile": "12.html",
+    "title": "Curvature of Curves",
+    "number": "XII"
+  },
+  {
+    "id": "chapter-13",
+    "sourceFile": "13.html",
+    "title": "Other Useful Dodges",
+    "number": "XIII"
+  },
+  {
+    "id": "chapter-14",
+    "sourceFile": "14.html",
+    "title": "On True Compound Interest and the Law of Organic Growth",
+    "number": "XIV (a)"
+  },
+  {
+    "id": "chapter-14b",
+    "sourceFile": "14b.html",
+    "title": "The Die-away Curve",
+    "number": "XIV (b)"
+  },
+  {
+    "id": "chapter-15",
+    "sourceFile": "15.html",
+    "title": "How to Deal with Sines and Cosines",
+    "number": "XV"
+  },
+  {
+    "id": "chapter-16",
+    "sourceFile": "16.html",
+    "title": "Partial Differentiation",
+    "number": "XVI"
+  },
+  {
+    "id": "chapter-17",
+    "sourceFile": "17.html",
+    "title": "Integration",
+    "number": "XVII"
+  },
+  {
+    "id": "chapter-18",
+    "sourceFile": "18.html",
+    "title": "Integrating as the Reverse of Differentiating",
+    "number": "XVIII"
+  },
+  {
+    "id": "chapter-19",
+    "sourceFile": "19.html",
+    "title": "On Finding Areas by Integrating",
+    "number": "XIX"
+  },
+  {
+    "id": "chapter-20",
+    "sourceFile": "20.html",
+    "title": "Dodges, Pitfalls, and Triumphs",
+    "number": "XX"
+  },
+  {
+    "id": "chapter-21",
+    "sourceFile": "21.html",
+    "title": "Finding Some Solutions",
+    "number": "XXI"
+  },
+  {
+    "id": "epilogue",
+    "sourceFile": "epilogue.html",
+    "title": "Epilogue and Apologue",
+    "number": "epilogue"
+  },
+  {
+    "id": "standard-forms",
+    "sourceFile": "table.html",
+    "title": "Table of Standard Forms",
+    "number": "tables"
+  }
+]
