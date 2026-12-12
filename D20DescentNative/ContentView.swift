@@ -64,6 +64,12 @@ struct TitleView: View {
             GeometryReader { geo in
                 ScrollView(.vertical, showsIndicators: false) {
                     VStack(spacing: 14) {
+                        // TEMP: round-trip test marker. Remove after testing.
+                        Text("TEST")
+                            .font(.system(size: 72, weight: .black, design: .serif))
+                            .foregroundStyle(.red)
+                            .shadow(color: .black, radius: 4)
+
                         VStack(spacing: 12) {
                             if engine.hasResumableGame {
                                 Button("Continue") {
