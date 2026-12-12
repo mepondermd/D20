@@ -1,0 +1,347 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 56;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		2EA964FFF62F464491864077 /* D20DescentNative/GameEngine.swift in Sources */ = {isa = PBXBuildFile; fileRef = 835695CB56214D6085225B5E /* D20DescentNative/GameEngine.swift */; };
+		35C8B1978A204678B9FFDB1B /* D20DescentNative/Models.swift in Sources */ = {isa = PBXBuildFile; fileRef = 13729A2FA26640C0BC87A992 /* D20DescentNative/Models.swift */; };
+		5255849B88B548DF99710EF3 /* D20DescentNative/Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 6911456411514E0CBF557539 /* D20DescentNative/Assets.xcassets */; };
+		98BC75FE9B3E4837A24C9D0A /* D20DescentNative/ContentView.swift in Sources */ = {isa = PBXBuildFile; fileRef = FE1628B43DDE4AC48AC5427F /* D20DescentNative/ContentView.swift */; };
+		A1B2C3D4E5F6478990ABCDEF /* D20DescentNative/GameSave.swift in Sources */ = {isa = PBXBuildFile; fileRef = B2C3D4E5F6A7489901BCDEF0 /* D20DescentNative/GameSave.swift */; };
+		C3D4E5F6A7B8499012CDEF01 /* D20DescentNative/DungeonTheme.swift in Sources */ = {isa = PBXBuildFile; fileRef = D4E5F6A7B8C9490123DEF012 /* D20DescentNative/DungeonTheme.swift */; };
+		EA300F9AABF24A2A886AFC45 /* D20DescentNative/D20DescentNativeApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 904B67A59D944841AF91CB72 /* D20DescentNative/D20DescentNativeApp.swift */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXFileReference section */
+		13729A2FA26640C0BC87A992 /* D20DescentNative/Models.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = D20DescentNative/Models.swift; sourceTree = "<group>"; };
+		68F41459D4AD43AD84998EC4 /* D20DescentNative.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = D20DescentNative.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		6911456411514E0CBF557539 /* D20DescentNative/Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = D20DescentNative/Assets.xcassets; sourceTree = "<group>"; };
+		835695CB56214D6085225B5E /* D20DescentNative/GameEngine.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = D20DescentNative/GameEngine.swift; sourceTree = "<group>"; };
+		904B67A59D944841AF91CB72 /* D20DescentNative/D20DescentNativeApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = D20DescentNative/D20DescentNativeApp.swift; sourceTree = "<group>"; };
+		B2C3D4E5F6A7489901BCDEF0 /* D20DescentNative/GameSave.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = D20DescentNative/GameSave.swift; sourceTree = "<group>"; };
+		D4E5F6A7B8C9490123DEF012 /* D20DescentNative/DungeonTheme.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = D20DescentNative/DungeonTheme.swift; sourceTree = "<group>"; };
+		FE1628B43DDE4AC48AC5427F /* D20DescentNative/ContentView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = D20DescentNative/ContentView.swift; sourceTree = "<group>"; };
+/* End PBXFileReference section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		6DB50F0FB6F44CE8B569CFA8 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		53E4D76213924D348C6C6C2A /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				68F41459D4AD43AD84998EC4 /* D20DescentNative.app */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		6DC5478CD0674FEF8613A62C = {
+			isa = PBXGroup;
+			children = (
+				904B67A59D944841AF91CB72 /* D20DescentNative/D20DescentNativeApp.swift */,
+				FE1628B43DDE4AC48AC5427F /* D20DescentNative/ContentView.swift */,
+				13729A2FA26640C0BC87A992 /* D20DescentNative/Models.swift */,
+				835695CB56214D6085225B5E /* D20DescentNative/GameEngine.swift */,
+				B2C3D4E5F6A7489901BCDEF0 /* D20DescentNative/GameSave.swift */,
+				D4E5F6A7B8C9490123DEF012 /* D20DescentNative/DungeonTheme.swift */,
+				6911456411514E0CBF557539 /* D20DescentNative/Assets.xcassets */,
+				53E4D76213924D348C6C6C2A /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		A71E354A46D44FEDA636663A /* D20DescentNative */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 413BA881671F42CF995920D6 /* Build configuration list for PBXNativeTarget "D20DescentNative" */;
+			buildPhases = (
+				DBE2227E64294662A92E4D5F /* Sources */,
+				6DB50F0FB6F44CE8B569CFA8 /* Frameworks */,
+				48AD67CFA1904FA3B7C6F955 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = D20DescentNative;
+			productName = D20DescentNative;
+			productReference = 68F41459D4AD43AD84998EC4 /* D20DescentNative.app */;
+			productType = "com.apple.product-type.application";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		8C6BB0BA945649E49869CED2 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = 1;
+				LastSwiftUpdateCheck = 1600;
+				LastUpgradeCheck = 2630;
+				TargetAttributes = {
+					A71E354A46D44FEDA636663A = {
+						CreatedOnToolsVersion = 16.0;
+					};
+				};
+			};
+			buildConfigurationList = 7B9832315CA2455EAFB4AC6E /* Build configuration list for PBXProject "D20DescentNative" */;
+			compatibilityVersion = "Xcode 14.0";
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				en,
+				Base,
+			);
+			mainGroup = 6DC5478CD0674FEF8613A62C;
+			productRefGroup = 53E4D76213924D348C6C6C2A /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				A71E354A46D44FEDA636663A /* D20DescentNative */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		48AD67CFA1904FA3B7C6F955 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				5255849B88B548DF99710EF3 /* D20DescentNative/Assets.xcassets in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		DBE2227E64294662A92E4D5F /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				EA300F9AABF24A2A886AFC45 /* D20DescentNative/D20DescentNativeApp.swift in Sources */,
+				98BC75FE9B3E4837A24C9D0A /* D20DescentNative/ContentView.swift in Sources */,
+				35C8B1978A204678B9FFDB1B /* D20DescentNative/Models.swift in Sources */,
+				2EA964FFF62F464491864077 /* D20DescentNative/GameEngine.swift in Sources */,
+				A1B2C3D4E5F6478990ABCDEF /* D20DescentNative/GameSave.swift in Sources */,
+				C3D4E5F6A7B8499012CDEF01 /* D20DescentNative/DungeonTheme.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin XCBuildConfiguration section */
+		07D5DFA79B674765A3CC56CC /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 5;
+				DEVELOPMENT_TEAM = 8H4KB9HHSC;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_CFBundleDisplayName = "D20 Descent";
+				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.role-playing-games";
+				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
+				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations = "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				IPHONEOS_DEPLOYMENT_TARGET = 16.6;
+				MARKETING_VERSION = 1.4;
+				PRODUCT_BUNDLE_IDENTIFIER = com.halfeatentoast.d20descent;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SUPPORTS_MACCATALYST = NO;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
+		AA65F246C080487FBA78160E /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS = YES;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++20";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = YES;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = NO;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu17;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = s;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"DEBUG=1",
+					"$(inherited)",
+				);
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 16.0;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				MTL_FAST_MATH = YES;
+				SDKROOT = iphoneos;
+				STRING_CATALOG_GENERATE_SYMBOLS = YES;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+			};
+			name = Release;
+		};
+		DE02296AD1B648B3B19AACED /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS = YES;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++20";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu17;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"DEBUG=1",
+					"$(inherited)",
+				);
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 16.0;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				MTL_FAST_MATH = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				SDKROOT = iphoneos;
+				STRING_CATALOG_GENERATE_SYMBOLS = YES;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+			};
+			name = Debug;
+		};
+		E694B1F1B4564245AE801B62 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 5;
+				DEVELOPMENT_TEAM = 8H4KB9HHSC;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_CFBundleDisplayName = "D20 Descent";
+				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.role-playing-games";
+				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
+				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations = "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				IPHONEOS_DEPLOYMENT_TARGET = 16.6;
+				MARKETING_VERSION = 1.4;
+				PRODUCT_BUNDLE_IDENTIFIER = com.halfeatentoast.d20descent;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SUPPORTS_MACCATALYST = NO;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		413BA881671F42CF995920D6 /* Build configuration list for PBXNativeTarget "D20DescentNative" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				E694B1F1B4564245AE801B62 /* Debug */,
+				07D5DFA79B674765A3CC56CC /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		7B9832315CA2455EAFB4AC6E /* Build configuration list for PBXProject "D20DescentNative" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				DE02296AD1B648B3B19AACED /* Debug */,
+				AA65F246C080487FBA78160E /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+/* End XCConfigurationList section */
+	};
+	rootObject = 8C6BB0BA945649E49869CED2 /* Project object */;
+}
