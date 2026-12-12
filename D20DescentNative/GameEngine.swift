@@ -29,6 +29,7 @@ struct SeededGenerator: RandomNumberGenerator {
 enum RunSeed {
     /// 36^7 — codes are up to seven characters.
     static let space: UInt64 = 78_364_164_096
+    static let maxCodeLength = 7
 
     static func random() -> UInt64 {
         UInt64.random(in: 0..<space)
@@ -48,7 +49,9 @@ enum RunSeed {
 
     static func parse(_ text: String) -> UInt64? {
         let trimmed = text.trimmingCharacters(in: .whitespacesAndNewlines).uppercased()
-        guard !trimmed.isEmpty, trimmed.count <= 12 else { return nil }
+        // Codes are at most seven characters; longer input would wrap around
+        // and start a run whose displayed code differs from what was typed.
+        guard !trimmed.isEmpty, trimmed.count <= maxCodeLength else { return nil }
 
         var value: UInt64 = 0
         for ch in trimmed {
@@ -167,6 +170,10 @@ final class GameEngine: ObservableObject {
         uniqueKeysWithValues: Boon.allCases.map { ($0, UserDefaults.standard.integer(forKey: $0.storageKey)) }
     )
     @Published var shardsEarnedThisRun = 0
+    /// Progress already paid out in shards this run (set when the run is won),
+    /// so dying later in the endless depths only pays for what came after.
+    var shardCreditedFloor = 0
+    var shardCreditedBosses = 0
 
     /// Floor on which the final guardian waits; defeating it wins the run.
     static let victoryFloor = 30
@@ -333,6 +340,8 @@ final class GameEngine: ObservableObject {
         pendingLoot = nil
         combatFlash = .none
         shardsEarnedThisRun = 0
+        shardCreditedFloor = 0
+        shardCreditedBosses = 0
         logEntries = []
         eventDieText = "—"
         magnitudeDieText = "—"
@@ -706,7 +715,12 @@ final class GameEngine: ObservableObject {
         }
 
         if magnitudeRoll >= 18 || tier == "dangerous" {
-            name = "\(elitePrefix()) \(name)"
+            // "The Unlucky One" becomes "The Ancient Unlucky One", not "Ancient The…".
+            if name.hasPrefix("The ") {
+                name = "The \(elitePrefix()) \(name.dropFirst(4))"
+            } else {
+                name = "\(elitePrefix()) \(name)"
+            }
         }
 
         let level = max(1, floorNumber + strengthMod + (magnitudeRoll - 1) / 6)
@@ -729,7 +743,7 @@ final class GameEngine: ObservableObject {
             gold: max(0, Int.random(in: 1...6) + level * 2)
         )
 
-        addLog("A \(name) blocks your path!", .bad)
+        addLog("\(withArticle(name)) blocks your path!", .bad)
     }
 
     private func startBossEncounter() {
@@ -1269,11 +1283,17 @@ final class GameEngine: ObservableObject {
     /// Awards legacy shards at the end of a run: depth plus a bonus per boss
     /// slain, plus a large bonus for winning outright.
     private func awardLegacyShards(victoryBonus: Bool) {
-        var earned = floorNumber + player.bossesSlain * 5
+        // Only pay for progress not already paid out at victory.
+        let newFloors = max(0, floorNumber - shardCreditedFloor)
+        let newBosses = max(0, player.bossesSlain - shardCreditedBosses)
+        var earned = newFloors + newBosses * 5
         if victoryBonus {
             earned += 30
         }
-        shardsEarnedThisRun = earned
+        shardCreditedFloor = max(shardCreditedFloor, floorNumber)
+        shardCreditedBosses = max(shardCreditedBosses, player.bossesSlain)
+        // Cumulative, so the end screen shows the whole run's total.
+        shardsEarnedThisRun += earned
         legacyShards += earned
         UserDefaults.standard.set(legacyShards, forKey: "d20.shards")
         addLog("Your legend endures: +\(earned) legacy shards.", .system)
@@ -1632,7 +1652,14 @@ final class GameEngine: ObservableObject {
     }
 
     private func elitePrefix() -> String {
-        ["Scarred", "Giant", "Blood-Eyed", "Ancient", "Howling", "Black-Boned"].randomElement() ?? "Ancient"
+        Enemy.elitePrefixes.randomElement() ?? "Ancient"
+    }
+
+    /// "A Dust Goblin", "An Ancient Ghoul", "The Unlucky One".
+    private func withArticle(_ name: String) -> String {
+        if name.hasPrefix("The ") { return name }
+        let startsWithVowel = name.first.map { "AEIOU".contains($0) } ?? false
+        return (startsWithVowel ? "An " : "A ") + name
     }
 
     private func describeWeapon(_ weapon: Weapon) -> String {

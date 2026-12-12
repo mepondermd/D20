@@ -120,6 +120,10 @@ struct TitleView: View {
                             .font(.caption)
                             .foregroundStyle(.parchmentMuted)
                             .multilineTextAlignment(.center)
+
+                        Text("© 2026 Half-Eaten Toast")
+                            .font(.caption2)
+                            .foregroundStyle(.parchmentMuted.opacity(0.8))
                     }
                     .padding(.horizontal, 24)
                     .padding(.top, 24)
@@ -175,6 +179,12 @@ struct TitleView: View {
                     .multilineTextAlignment(.center)
 
                 TextField("e.g. 4F8A2K", text: $seedInput)
+                    .onChange(of: seedInput) { newValue in
+                        if newValue.count > RunSeed.maxCodeLength {
+                            seedInput = String(newValue.prefix(RunSeed.maxCodeLength))
+                        }
+                        seedError = false
+                    }
                     .textInputAutocapitalization(.characters)
                     .autocorrectionDisabled()
                     .font(.system(size: 22, weight: .bold, design: .monospaced))
@@ -1664,7 +1674,9 @@ struct LogPanel: View {
                         .padding(flex ? 8 : 10)
                     }
                     .background(Color.black.opacity(0.55), in: RoundedRectangle(cornerRadius: 3))
-                    .onChange(of: engine.logEntries.count) { _ in
+                    // Keyed on the newest entry, not the count: the log is capped
+                    // at 120 entries, so the count stops changing once it is full.
+                    .onChange(of: engine.logEntries.last?.id) { _ in
                         if let id = engine.logEntries.last?.id {
                             withAnimation(.easeOut(duration: 0.2)) {
                                 reader.scrollTo(id, anchor: .bottom)

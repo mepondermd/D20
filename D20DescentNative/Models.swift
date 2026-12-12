@@ -7,8 +7,7 @@ enum TileType: String, Codable {
     case stairs
 }
 
-struct DungeonTile: Identifiable, Equatable {
-    let id = UUID()
+struct DungeonTile: Equatable {
     var type: TileType = .wall
     var explored: Bool = false
     var visible: Bool = false
@@ -192,6 +191,35 @@ struct Player: Codable, Equatable {
     var frameImageName: String { facing.frameName(stepFrame) }
 }
 
+/// Tolerant decoding: Swift's synthesized Decodable ignores default values, so
+/// any field added to Player later would make every older save fail to load.
+/// Each key falls back to the fresh-player default when it is missing.
+/// (Declared in an extension so Player keeps its synthesized initializers.)
+extension Player {
+    init(from decoder: Decoder) throws {
+        let c = try decoder.container(keyedBy: CodingKeys.self)
+        let d = Player()
+        x = try c.decodeIfPresent(Int.self, forKey: .x) ?? d.x
+        y = try c.decodeIfPresent(Int.self, forKey: .y) ?? d.y
+        hp = try c.decodeIfPresent(Int.self, forKey: .hp) ?? d.hp
+        maxHp = try c.decodeIfPresent(Int.self, forKey: .maxHp) ?? d.maxHp
+        attack = try c.decodeIfPresent(Int.self, forKey: .attack) ?? d.attack
+        baseDefense = try c.decodeIfPresent(Int.self, forKey: .baseDefense) ?? d.baseDefense
+        weapon = try c.decodeIfPresent(Weapon.self, forKey: .weapon) ?? d.weapon
+        armor = try c.decodeIfPresent(Armor.self, forKey: .armor) ?? d.armor
+        gold = try c.decodeIfPresent(Int.self, forKey: .gold) ?? d.gold
+        xp = try c.decodeIfPresent(Int.self, forKey: .xp) ?? d.xp
+        level = try c.decodeIfPresent(Int.self, forKey: .level) ?? d.level
+        potions = try c.decodeIfPresent(Int.self, forKey: .potions) ?? d.potions
+        bossesSlain = try c.decodeIfPresent(Int.self, forKey: .bossesSlain) ?? d.bossesSlain
+        heartstonesBought = try c.decodeIfPresent(Int.self, forKey: .heartstonesBought) ?? d.heartstonesBought
+        whetstonesBought = try c.decodeIfPresent(Int.self, forKey: .whetstonesBought) ?? d.whetstonesBought
+        tributesGiven = try c.decodeIfPresent(Int.self, forKey: .tributesGiven) ?? d.tributesGiven
+        facing = try c.decodeIfPresent(Facing.self, forKey: .facing) ?? d.facing
+        stepFrame = try c.decodeIfPresent(Int.self, forKey: .stepFrame) ?? d.stepFrame
+    }
+}
+
 struct Enemy: Identifiable, Equatable {
     let id = UUID()
     var name: String
@@ -205,8 +233,25 @@ struct Enemy: Identifiable, Equatable {
     var xp: Int
     var gold: Int
 
+    /// Elite prefixes added to ordinary foe names. Kept here so the portrait
+    /// lookup can ignore them (e.g. "Black-Boned" must not match "bone").
+    static let elitePrefixes = ["Scarred", "Giant", "Blood-Eyed", "Ancient", "Howling", "Black-Boned"]
+
+    /// The name without any elite prefix, used for portrait matching.
+    var baseName: String {
+        var result = name
+        if result.hasPrefix("The ") {
+            result.removeFirst(4)
+        }
+        for prefix in Self.elitePrefixes where result.hasPrefix(prefix + " ") {
+            result.removeFirst(prefix.count + 1)
+            break
+        }
+        return result
+    }
+
     var portraitAssetName: String {
-        let lower = name.lowercased()
+        let lower = baseName.lowercased()
 
         if lower.contains("stone warden") { return "enemy_bandit" }
         if lower.contains("crypt keeper") { return "enemy_ghoul" }
@@ -218,7 +263,8 @@ struct Enemy: Identifiable, Equatable {
         if lower.contains("drake") || lower.contains("furnace") || lower.contains("cinder") {
             return "enemy_drake"
         }
-        if lower.contains("wraith") || lower.contains("shade") || lower.contains("whisper") || lower.contains("wight") {
+        if lower.contains("wraith") || lower.contains("shade") || lower.contains("whisper") || lower.contains("wight")
+            || lower.contains("page eater") {
             return "enemy_wraith"
         }
         if lower.contains("skeleton") || lower.contains("bone") || lower.contains("marrow") {
@@ -227,7 +273,8 @@ struct Enemy: Identifiable, Equatable {
         if lower.contains("goblin") {
             return "enemy_goblin"
         }
-        if lower.contains("rat") || lower.contains("gnawer") || lower.contains("worm") || lower.contains("hound") || lower.contains("leech") {
+        if lower.contains("rat") || lower.contains("gnawer") || lower.contains("worm") || lower.contains("hound") || lower.contains("leech")
+            || lower.contains("bat") {
             return "enemy_rat"
         }
         if lower.contains("ghoul") || lower.contains("zombie") || lower.contains("drowned") || lower.contains("horror") || lower.contains("hag") {
@@ -236,7 +283,7 @@ struct Enemy: Identifiable, Equatable {
         if lower.contains("imp") || lower.contains("ash") || lower.contains("smoke") {
             return "enemy_imp"
         }
-        if lower.contains("spider") || lower.contains("moth") || lower.contains("venom") {
+        if lower.contains("spider") || lower.contains("moth") || lower.contains("venom") || lower.contains("crawler") {
             return "enemy_spider"
         }
         if lower.contains("brute") || lower.contains("ogre") || lower.contains("golem") || lower.contains("stalker") {
