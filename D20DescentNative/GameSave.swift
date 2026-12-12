@@ -108,6 +108,12 @@ struct SavedGameState: Codable {
     var logEntries: [SavedLogEntry]
     var pendingLoot: PendingLoot?
     var shardsEarnedThisRun: Int?
+    /// Floor and boss count already paid out in legacy shards (set at victory),
+    /// so a later death in the endless depths only pays for new progress.
+    var shardCreditedFloor: Int?
+    var shardCreditedBosses: Int?
+    // Any field added from here on must be Optional (or decoded with a
+    // default) so existing saves keep loading after an update.
 
     @MainActor
     init(from engine: GameEngine) {
@@ -134,6 +140,8 @@ struct SavedGameState: Codable {
         logEntries = engine.logEntries.map(SavedLogEntry.init(from:))
         pendingLoot = engine.pendingLoot
         shardsEarnedThisRun = engine.shardsEarnedThisRun
+        shardCreditedFloor = engine.shardCreditedFloor
+        shardCreditedBosses = engine.shardCreditedBosses
     }
 
     @MainActor
@@ -159,6 +167,19 @@ struct SavedGameState: Codable {
         engine.logEntries = logEntries.map { $0.makeEntry() }
         engine.pendingLoot = pendingLoot
         engine.shardsEarnedThisRun = shardsEarnedThisRun ?? 0
+        if let floor = shardCreditedFloor, let bosses = shardCreditedBosses {
+            engine.shardCreditedFloor = floor
+            engine.shardCreditedBosses = bosses
+        } else if victory || floorNumber > GameEngine.victoryFloor
+                    || (floorNumber == GameEngine.victoryFloor && floorBossDefeated) {
+            // Saves from before this field existed: a run already past the
+            // final guardian was paid at victory, so credit that payout.
+            engine.shardCreditedFloor = GameEngine.victoryFloor
+            engine.shardCreditedBosses = min(player.bossesSlain, GameEngine.victoryFloor / DungeonTheme.floorsPerBlock)
+        } else {
+            engine.shardCreditedFloor = 0
+            engine.shardCreditedBosses = 0
+        }
     }
 }
 
@@ -193,14 +214,29 @@ enum GameSaveStore {
             let decoder = JSONDecoder()
             decoder.dateDecodingStrategy = .iso8601
             let state = try decoder.decode(SavedGameState.self, from: data)
-            guard state.version == SavedGameState.currentVersion else {
-                delete()
+            // Older versions decode through optional fields with safe defaults,
+            // so an app update keeps the player's run. Only a save written by a
+            // newer build (after a downgrade) is set aside.
+            guard state.version <= SavedGameState.currentVersion else {
+                quarantine()
                 return nil
             }
             return state
         } catch {
-            delete()
+            quarantine()
             return nil
+        }
+    }
+
+    /// Moves an unreadable save aside instead of deleting it, so a decoding bug
+    /// in an update can be fixed later without the run being gone for good.
+    private static func quarantine() {
+        let backup = saveURL.deletingLastPathComponent().appendingPathComponent("active_game.unreadable.json")
+        try? FileManager.default.removeItem(at: backup)
+        do {
+            try FileManager.default.moveItem(at: saveURL, to: backup)
+        } catch {
+            delete()
         }
     }
 

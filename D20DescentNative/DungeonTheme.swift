@@ -70,17 +70,6 @@ enum DungeonTheme: Int, CaseIterable, Codable {
         }
     }
 
-    var bossPortrait: String {
-        switch self {
-        case .wellKept: return "enemy_bandit"
-        case .decrepit: return "enemy_ghoul"
-        case .cave: return "enemy_spider"
-        case .flooded: return "enemy_wraith"
-        case .underworld: return "enemy_drake"
-        case .hades: return "enemy_cultist"
-        }
-    }
-
     /// Every guardian telegraphs a signature move before using it on its third
     /// turn. Keeping these descriptions beside the biome data makes the combat
     /// UI and the engine agree about what is coming.
